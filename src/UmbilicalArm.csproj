@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>UmbilicalArm</AssemblyName>
+    <RootNamespace>UmbilicalArm</RootNamespace>
+    <KspUseCore>true</KspUseCore>
+    <KspUseUnityExtras>true</KspUseUnityExtras>
+    <KspDevVerifyOutput>true</KspDevVerifyOutput>
+    <Version>1.1.0</Version>
+    <NuGetAudit>false</NuGetAudit>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+</Project>
