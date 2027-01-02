@@ -708,17 +708,18 @@ namespace UmbilicalArm
             if (_stylesReady) return;
             _stylesReady = true;
 
-            _texBg = MakeSolidTex(new Color(0.10f, 0.11f, 0.13f, 0.94f));
-            _texPanel = MakeSolidTex(new Color(0.16f, 0.18f, 0.21f, 0.95f));
-            _texAccent = MakeSolidTex(new Color(0.22f, 0.44f, 0.62f, 0.95f));
-            _texDanger = MakeSolidTex(new Color(0.54f, 0.20f, 0.20f, 0.95f));
-            _texBarFill = MakeSolidTex(new Color(0.72f, 0.80f, 0.86f, 0.92f));
+            // Borderless Stepped Matte Tactical Aerospace palette (aligned with VectorHUD)
+            _texBg = MakeSolidTex(new Color(0.055f, 0.071f, 0.094f, 0.97f));      // #0E1218
+            _texPanel = MakeSolidTex(new Color(0.075f, 0.094f, 0.133f, 1.00f));   // #131822 (Surface1)
+            _texAccent = MakeSolidTex(new Color(0.088f, 0.215f, 0.295f, 1.00f));  // Accent matte fill
+            _texDanger = MakeSolidTex(new Color(0.320f, 0.095f, 0.105f, 1.00f));  // Danger matte fill
+            _texBarFill = MakeSolidTex(new Color(0.220f, 0.741f, 0.973f, 0.95f)); // #38BDF8
             _texCrosshair = MakeSolidTex(new Color(0.88f, 0.94f, 1.0f, 0.85f));
 
             _winStyle = new GUIStyle(GUI.skin.window)
             {
                 padding = new RectOffset(10, 10, 8, 10),
-                border = new RectOffset(4, 4, 4, 4)
+                border = new RectOffset(0, 0, 0, 0)
             };
             _winStyle.normal.background = _texBg;
             _winStyle.onNormal.background = _texBg;
@@ -729,7 +730,7 @@ namespace UmbilicalArm
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleLeft
             };
-            _headerStyle.normal.textColor = new Color(0.92f, 0.93f, 0.95f, 1f);
+            _headerStyle.normal.textColor = new Color(0.957f, 0.969f, 0.980f, 1f);
 
             _labelStyle = new GUIStyle(GUI.skin.label)
             {
@@ -744,14 +745,15 @@ namespace UmbilicalArm
                 wordWrap = true,
                 alignment = TextAnchor.MiddleLeft
             };
-            _mutedLabelStyle.normal.textColor = new Color(0.64f, 0.68f, 0.72f, 1f);
+            _mutedLabelStyle.normal.textColor = new Color(0.55f, 0.61f, 0.69f, 1f);
 
             _badgeStyle = new GUIStyle(GUI.skin.box)
             {
                 fontSize = 10,
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter,
-                padding = new RectOffset(4, 4, 2, 2)
+                padding = new RectOffset(4, 4, 2, 2),
+                border = new RectOffset(0, 0, 0, 0)
             };
             _badgeStyle.normal.background = _texPanel;
             _badgeStyle.normal.textColor = new Color(0.84f, 0.90f, 0.96f, 1f);
@@ -760,26 +762,27 @@ namespace UmbilicalArm
             {
                 fontSize = 11,
                 alignment = TextAnchor.MiddleCenter,
-                padding = new RectOffset(6, 6, 2, 2)
+                padding = new RectOffset(6, 6, 2, 2),
+                border = new RectOffset(0, 0, 0, 0)
             };
             _btnStyle.normal.background = _texPanel;
             _btnStyle.hover.background = _texAccent;
             _btnStyle.active.background = _texAccent;
-            _btnStyle.normal.textColor = new Color(0.90f, 0.92f, 0.94f, 1f);
+            _btnStyle.normal.textColor = new Color(0.84f, 0.88f, 0.94f, 1f);
             _btnStyle.hover.textColor = Color.white;
 
             _btnAccentStyle = new GUIStyle(_btnStyle);
             _btnAccentStyle.normal.background = _texAccent;
-            _btnAccentStyle.normal.textColor = Color.white;
+            _btnAccentStyle.normal.textColor = new Color(0.220f, 0.741f, 0.973f, 1f);
 
             _btnDangerStyle = new GUIStyle(_btnStyle);
             _btnDangerStyle.normal.background = _texDanger;
-            _btnDangerStyle.normal.textColor = Color.white;
+            _btnDangerStyle.normal.textColor = new Color(0.937f, 0.267f, 0.267f, 1f);
 
             _tabStyle = new GUIStyle(_btnStyle) { fontSize = 11 };
             _tabActiveStyle = new GUIStyle(_btnAccentStyle) { fontSize = 11, fontStyle = FontStyle.Bold };
 
-            _barBgStyle = new GUIStyle(GUI.skin.box);
+            _barBgStyle = new GUIStyle(GUI.skin.box) { border = new RectOffset(0, 0, 0, 0) };
             _barBgStyle.normal.background = _texPanel;
         }
 
